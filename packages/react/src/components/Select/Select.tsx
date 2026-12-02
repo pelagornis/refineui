@@ -36,6 +36,7 @@ import type {
     SelectLabelProps,
     SelectPortalProps,
     SelectProps,
+    SelectSize,
     SelectScrollDownButtonProps,
     SelectScrollUpButtonProps,
     SelectDividerProps,
@@ -68,7 +69,7 @@ type SelectCtxValue = {
     onKeyDown: (e: KeyboardEvent<HTMLElement>) => void;
     getLabelByValue: (v: string) => string | undefined;
     placeholder?: string;
-    size: "sm" | "md" | "lg";
+    size: SelectSize;
     fullWidth: boolean;
 };
 

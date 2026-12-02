@@ -1,6 +1,6 @@
 import type { HTMLAttributes, ReactNode } from "react";
 
-export type SelectSize = "sm" | "md" | "lg";
+export type SelectSize = "xs" | "sm" | "md" | "lg" | "xl";
 
 /**
  * `filled` — standalone field chrome (border + surface).

@@ -159,6 +159,7 @@ export function SearchFieldIcon({ children, className, ...props }: SearchFieldIc
                 className,
             )}
             {...props}
+            style={{ width: searchFieldLeadingIconSize[size], height: searchFieldLeadingIconSize[size], ...props.style }}
         >
             {children ?? (
                 <WebIcon

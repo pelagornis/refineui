@@ -12,9 +12,11 @@
       "valueType": "enum",
       "control": "segmented",
       "options": [
+        "xs",
         "sm",
         "md",
-        "lg"
+        "lg",
+        "xl"
       ],
       "defaultValue": "md",
       "section": "variants"

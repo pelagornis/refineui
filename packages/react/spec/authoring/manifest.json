@@ -1,7 +1,7 @@
 {
   "schema": "refineui.authoring/1",
   "packageName": "@refineui/react",
-  "packageVersion": "0.4.1",
+  "packageVersion": "0.6.0",
   "css": [
     "@refineui/react/refineui.css"
   ],
@@ -80,13 +80,15 @@
           "name": "size",
           "label": "size",
           "valueType": "enum",
-          "control": "segmented",
+          "control": "select",
           "options": [
+            "xs",
             "sm",
             "md",
-            "lg"
+            "lg",
+            "xl"
           ],
-          "defaultValue": "sm",
+          "defaultValue": "xs",
           "section": "variants"
         },
         {
@@ -156,9 +158,11 @@
           "valueType": "enum",
           "control": "segmented",
           "options": [
+            "xs",
             "sm",
             "md",
-            "lg"
+            "lg",
+            "xl"
           ],
           "defaultValue": "md",
           "section": "variants"
@@ -258,13 +262,15 @@
           "name": "size",
           "label": "size",
           "valueType": "enum",
-          "control": "segmented",
+          "control": "select",
           "options": [
+            "xs",
             "sm",
             "md",
-            "lg"
+            "lg",
+            "xl"
           ],
-          "defaultValue": "sm",
+          "defaultValue": "xs",
           "section": "variants"
         }
       ],
@@ -677,13 +683,15 @@
           "name": "size",
           "label": "size",
           "valueType": "enum",
-          "control": "segmented",
+          "control": "select",
           "options": [
+            "xs",
             "sm",
             "md",
-            "lg"
+            "lg",
+            "xl"
           ],
-          "defaultValue": "sm",
+          "defaultValue": "xs",
           "section": "variants"
         },
         {
@@ -808,13 +816,15 @@
           "name": "size",
           "label": "size",
           "valueType": "enum",
-          "control": "segmented",
+          "control": "select",
           "options": [
+            "xs",
             "sm",
             "md",
-            "lg"
+            "lg",
+            "xl"
           ],
-          "defaultValue": "sm",
+          "defaultValue": "xs",
           "section": "variants"
         }
       ],
@@ -2160,13 +2170,15 @@
           "name": "size",
           "label": "size",
           "valueType": "enum",
-          "control": "segmented",
+          "control": "select",
           "options": [
+            "xs",
             "sm",
             "md",
-            "lg"
+            "lg",
+            "xl"
           ],
-          "defaultValue": "sm",
+          "defaultValue": "xs",
           "section": "variants"
         }
       ],
@@ -6549,13 +6561,15 @@
           "name": "size",
           "label": "size",
           "valueType": "enum",
-          "control": "segmented",
+          "control": "select",
           "options": [
+            "xs",
             "sm",
             "md",
-            "lg"
+            "lg",
+            "xl"
           ],
-          "defaultValue": "sm",
+          "defaultValue": "xs",
           "section": "variants"
         }
       ],
@@ -6701,13 +6715,15 @@
           "name": "size",
           "label": "size",
           "valueType": "enum",
-          "control": "segmented",
+          "control": "select",
           "options": [
+            "xs",
             "sm",
             "md",
-            "lg"
+            "lg",
+            "xl"
           ],
-          "defaultValue": "sm",
+          "defaultValue": "xs",
           "section": "variants"
         }
       ],
@@ -9310,13 +9326,15 @@
           "name": "size",
           "label": "size",
           "valueType": "enum",
-          "control": "segmented",
+          "control": "select",
           "options": [
+            "xs",
             "sm",
             "md",
-            "lg"
+            "lg",
+            "xl"
           ],
-          "defaultValue": "sm",
+          "defaultValue": "xs",
           "section": "variants"
         },
         {

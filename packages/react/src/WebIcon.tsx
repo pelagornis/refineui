@@ -33,6 +33,7 @@ export function WebIcon({
 
     return (
         <span
+            data-refineui="web-icon"
             role={ariaLabel ? "img" : undefined}
             aria-label={ariaLabel}
             aria-hidden={!ariaLabel}

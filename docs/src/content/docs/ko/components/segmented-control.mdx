@@ -42,7 +42,7 @@ import { SegmentedControl, SegmentedControlItem } from "@refineui/react";
 </SegmentedControl>
 ```
 
-선택 thumb는 슬라이딩 brand indicator입니다. geometry가 준비되기 전(`data-ready`)에는 selected item이 brand fill을 유지해 첫 페인트가 비지 않습니다. 첫 레이아웃 이후에는 transform이 width보다 조금 앞서 슬라이드가 덜 기계적으로 보입니다.
+선택된 항목은 둥근 중립색 슬라이딩 indicator로 표시합니다. `size`, `block`으로 크기를 조절하고 `disabled`로 전체 또는 개별 항목을 비활성화할 수 있습니다.
 
 ## API 레퍼런스
 
@@ -54,7 +54,10 @@ import { SegmentedControl, SegmentedControlItem } from "@refineui/react";
     rows={[
     { prop: "value", default: "—", type: "string", description: "제어형 선택 값." },
     { prop: "defaultValue", default: "—", type: "string", description: "비제어형 초기 값." },
-    { prop: "onValueChange", default: "—", type: "(value: string) => void", description: "선택 변경 시 이벤트 핸들러." }
+    { prop: "onValueChange", default: "—", type: "(value: string) => void", description: "선택 변경 시 이벤트 핸들러." },
+    { prop: "size", default: "md", type: "xs | sm | md | lg | xl", description: "컨트롤 크기." },
+    { prop: "block", default: "false", type: "boolean", description: "사용 가능한 너비를 채웁니다." },
+    { prop: "disabled", default: "false", type: "boolean", description: "모든 항목을 비활성화합니다." }
     ]}
   />
 </div>

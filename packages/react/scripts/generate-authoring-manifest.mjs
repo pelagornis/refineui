@@ -107,7 +107,7 @@ const stateBindings = {
 
 const rootProps = {
     ButtonGroup: [
-        { name: "size", label: "Size", valueType: "enum", control: "segmented", options: ["sm", "md", "lg"], defaultValue: "md", section: "variants" },
+        { name: "size", label: "Size", valueType: "enum", control: "segmented", options: ["xs", "sm", "md", "lg", "xl"], defaultValue: "md", section: "variants" },
         { name: "variant", label: "Variant", valueType: "enum", control: "select", options: ["primary", "secondary", "outline", "ghost"], defaultValue: "ghost", section: "variants" },
         { name: "orientation", label: "Orientation", valueType: "enum", control: "segmented", options: ["horizontal", "vertical"], defaultValue: "horizontal", section: "variants" },
         { name: "attached", label: "Attached", valueType: "boolean", control: "toggle", defaultValue: true, section: "properties" },

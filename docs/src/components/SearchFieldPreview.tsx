@@ -8,9 +8,11 @@ import {
 import { Look, Looks } from "./PreviewFrame";
 
 const SIZES = [
+    { size: "xs", label: "Extra small" },
     { size: "sm", label: "Small" },
     { size: "md", label: "Medium" },
     { size: "lg", label: "Large" },
+    { size: "xl", label: "Extra large" },
 ] as const;
 
 export default function SearchFieldPreview() {

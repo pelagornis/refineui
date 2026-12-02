@@ -19,9 +19,6 @@ export default function MessageDemo() {
             <Look align="stretch">
                 <Stack gap="sizeLarge" className="w-full">
                     <Message align="end">
-                        <MessageAvatar>
-                            <Avatar alt="Me"><AvatarFallback>ME</AvatarFallback></Avatar>
-                        </MessageAvatar>
                         <MessageContent>
                             <Bubble align="end"><BubbleContent>Deploying to prod real quick.</BubbleContent></Bubble>
                         </MessageContent>
@@ -35,9 +32,6 @@ export default function MessageDemo() {
                         </MessageContent>
                     </Message>
                     <Message align="end">
-                        <MessageAvatar>
-                            <Avatar alt="Me"><AvatarFallback>ME</AvatarFallback></Avatar>
-                        </MessageAvatar>
                         <MessageContent>
                             <Bubble align="end"><BubbleContent>It&apos;s a one-line change.</BubbleContent></Bubble>
                             <MessageFooter>Delivered</MessageFooter>

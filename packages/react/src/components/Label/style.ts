@@ -11,9 +11,11 @@ export const labelStyles = {
 } as const;
 
 export const labelSizeTypo: Record<NonNullable<LabelProps["size"]>, string> = {
+    xs: sizedComponentTextClass(componentTypographyTokens.label, "xs"),
     sm: sizedComponentTextClass(componentTypographyTokens.label, "sm"),
     md: sizedComponentTextClass(componentTypographyTokens.label, "md"),
     lg: sizedComponentTextClass(componentTypographyTokens.label, "lg"),
+    xl: sizedComponentTextClass(componentTypographyTokens.label, "xl"),
 };
 
 /** Inline copy beside controls — same typography/colors as `Label` (Checkbox / Radio). */

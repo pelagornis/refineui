@@ -14,15 +14,13 @@ import {
     type MouseEvent,
     type ReactNode,
 } from "react";
-import { borderRadii, spacings } from "@refineui/tokens";
+import { spacings } from "@refineui/tokens";
 import { resolveColorTokenValue } from "@refineui/utilities/color";
 import { componentSizes } from "../../componentSizes";
 import { componentColorTokens } from "../../tokens/componentColorTokens";
 import { useFocusTrap } from "../../hooks/useFocusTrap";
 import { useFloatingPresence } from "../../hooks/useFloatingPresence";
 import { Slot, getMergeableTriggerChild } from "@refineui/utilities/react";
-import { FloatingSurface } from "../shared/FloatingSurface";
-import type { FloatingBeakSide } from "../shared/floatingOutline";
 import { popoverFloatingClasses, popoverStyles } from "./style";
 import type {
     PopOverProps,
@@ -57,20 +55,8 @@ function usePopoverContext(component: string): PopoverContextValue {
     return ctx;
 }
 
-const BEAK_TIP_GAP = spacings.sizeXXSmall;
-/** Beak protrusion plus clear space between its tip and the trigger. */
-const POPOVER_GAP = `calc(${componentSizes.popoverBeakHeight} + ${BEAK_TIP_GAP})`;
-const SIDE_BEAK_INSET = spacings.sizeMedium;
-
-const beakSideByPlacement: Record<PopoverPlacement, FloatingBeakSide> = {
-    bottom: "top",
-    top: "bottom",
-    left: "right",
-    right: "left",
-};
-
-function floatingGapStyle(placement: PopoverPlacement, surface: boolean): CSSProperties {
-    const gap = surface ? POPOVER_GAP : spacings.sizeXSmall;
+function floatingGapStyle(placement: PopoverPlacement): CSSProperties {
+    const gap = spacings.sizeXSmall;
     if (placement === "top") return { marginBottom: gap };
     if (placement === "bottom") return { marginTop: gap };
     if (placement === "left") return { marginRight: gap };
@@ -242,11 +228,7 @@ export function PopoverContent({
 
     const palette = componentColorTokens.popover.default;
 
-    const bg = resolveColorTokenValue(palette.background);
-    const borderCol = resolveColorTokenValue(palette.border);
-
-    const gapStyle = floatingGapStyle(placement, surface);
-    const vertical = placement === "top" || placement === "bottom";
+    const gapStyle = floatingGapStyle(placement);
 
     if (!mounted) return null;
 
@@ -279,7 +261,7 @@ export function PopoverContent({
                     data-refineui="popover"
                     data-placement={placement}
                     data-align={align}
-                    className={clsx(popoverStyles.panel, surface && !fitContent && popoverStyles.panelSurface, className)}
+                    className={clsx(popoverStyles.panel, surface && popoverStyles.panelSurface, className)}
                     style={{
                         ...(surface ? { ...(fitContent ? {} : { minWidth: componentSizes.popoverPanelWidth }), padding: spacings.sizeLarge } : {}),
                         color: resolveColorTokenValue(palette.foreground),
@@ -290,21 +272,6 @@ export function PopoverContent({
                 >
                     {children}
                 </div>
-                {surface && (
-                    <FloatingSurface
-                        panelRef={contentRef}
-                        side={beakSideByPlacement[placement]}
-                        align={align}
-                        radius={borderRadii.roundedXXLarge}
-                        beakWidth={componentSizes.popoverBeakWidth}
-                        beakHeight={componentSizes.popoverBeakHeight}
-                        tipRadius={componentSizes.popoverBeakTipRadius}
-                        beakInsetStart={vertical ? componentSizes.popoverBeakInsetFromStartEdge : SIDE_BEAK_INSET}
-                        beakInsetEnd={vertical ? componentSizes.popoverBeakInsetFromEndEdge : SIDE_BEAK_INSET}
-                        backgroundColor={bg}
-                        borderColor={borderCol}
-                    />
-                )}
             </div>
         </div>
     );

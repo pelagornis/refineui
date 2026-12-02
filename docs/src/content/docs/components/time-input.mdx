@@ -31,7 +31,7 @@ const [time, setTime] = useState("09:30");
 <TimeInput value={time} onValueChange={setTime} minuteStep={15} hourCycle="12h" />;
 ```
 
-Time values always use the 24-hour `HH:mm` format. Set `hourCycle="12h"` to show a leading, scrollable AM/PM column. `size="sm" | "md" | "lg"` matches `Input` and inherits a surrounding `Field` size.
+Time values always use the 24-hour `HH:mm` format. Set `hourCycle="12h"` to show a leading, scrollable AM/PM column. `size="xs" | "sm" | "md" | "lg" | "xl"` matches `Input` and inherits a surrounding `Field` size.
 
 ## API Reference
 
@@ -41,6 +41,6 @@ Time values always use the 24-hour `HH:mm` format. Set `hourCycle="12h"` to show
   { prop: "onValueChange", default: "—", type: "(value: string) => void", description: "Called when a wheel selection settles." },
   { prop: "minuteStep", default: "1", type: "1 | 5 | 10 | 15 | 30", description: "Minute increments in the scrollable list." },
   { prop: "hourCycle", default: '"24h"', type: '"24h" | "12h"', description: "Shows an AM/PM column in 12-hour mode." },
-  { prop: "size", default: '"lg"', type: '"sm" | "md" | "lg"', description: "Matches Input control sizing." },
+  { prop: "size", default: '"lg"', type: '"xs" | "sm" | "md" | "lg" | "xl"', description: "Matches Input control sizing." },
   { prop: "error / success / disabled", default: "false", type: "boolean", description: "Input state styling and availability." }
 ]} /></div>

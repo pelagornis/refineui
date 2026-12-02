@@ -44,7 +44,7 @@ const [date, setDate] = useState<Date>();
 />;
 ```
 
-Use `defaultValue` for an uncontrolled field. `size="sm" | "md" | "lg"` uses the same control heights, padding, and typography as `Input`; it also inherits a surrounding `Field` size. Pass `error`, `success`, and `disabled` just as you would for an Input.
+Use `defaultValue` for an uncontrolled field. `size="xs" | "sm" | "md" | "lg" | "xl"` uses the same control heights, padding, and typography as `Input`; it also inherits a surrounding `Field` size. Pass `error`, `success`, and `disabled` just as you would for an Input.
 
 ## API Reference
 
@@ -59,7 +59,7 @@ Use `defaultValue` for an uncontrolled field. `size="sm" | "md" | "lg"` uses the
   { prop: "placeholder", default: '"Select date" / "Select date range"', type: "string", description: "Text shown before selection." },
   { prop: "locale", default: "browser locale", type: "string", description: "Locale used to format the selected date." },
   { prop: "weekStartsOn", default: "0", type: "0 | 1", description: "First calendar weekday: Sunday or Monday." },
-  { prop: "size", default: '"lg"', type: '"sm" | "md" | "lg"', description: "Matches Input control sizing." },
+  { prop: "size", default: '"lg"', type: '"xs" | "sm" | "md" | "lg" | "xl"', description: "Matches Input control sizing." },
   { prop: "fullWidth", default: "false", type: "boolean", description: "Makes the trigger fill its container." },
   { prop: "error / success / disabled", default: "false", type: "boolean", description: "Input state styling and availability." }
 ]} /></div>

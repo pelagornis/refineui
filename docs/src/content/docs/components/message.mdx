@@ -23,20 +23,14 @@ import PackageInstall from "../../../components/PackageInstall.mdx";
 
 ```tsx
 import {
-  Avatar,
-  AvatarFallback,
   Bubble,
   BubbleContent,
   Message,
-  MessageAvatar,
   MessageContent,
   MessageFooter,
 } from "@refineui/react";
 
 <Message align="end">
-  <MessageAvatar>
-    <Avatar alt="Me"><AvatarFallback>ME</AvatarFallback></Avatar>
-  </MessageAvatar>
   <MessageContent>
     <Bubble align="end"><BubbleContent>Deploying now.</BubbleContent></Bubble>
     <MessageFooter>Delivered</MessageFooter>
@@ -52,4 +46,4 @@ import {
 
 ### Slots
 
-`MessageAvatar`, `MessageContent`, and `MessageFooter` are composition slots. Use `Avatar` inside the avatar slot and `Bubble` or `BubbleGroup` inside the content slot.
+`MessageAvatar`, `MessageContent`, and `MessageFooter` are composition slots. Omit the avatar for your own messages; add `MessageAvatar` with an `Avatar` for the other participant when needed. Use `Bubble` or `BubbleGroup` inside the content slot.

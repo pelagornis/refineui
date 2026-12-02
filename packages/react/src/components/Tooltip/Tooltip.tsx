@@ -1,17 +1,11 @@
 import { clsx } from "clsx";
 import type { ReactNode } from "react";
 import { useId, useRef, useState } from "react";
-import { borderRadii } from "@refineui/tokens";
 import { resolveColorTokenValue } from "@refineui/utilities/color";
-import { componentSizes } from "../../componentSizes";
 import { componentColorTokens } from "../../tokens/componentColorTokens";
 import { Slot, getMergeableTriggerChild } from "@refineui/utilities/react";
-import { FloatingSurface } from "../shared/FloatingSurface";
 import { useFloatingPresence } from "../../hooks/useFloatingPresence";
 import {
-    TOOLTIP_BEAK_INSET,
-    tooltipAlignKey,
-    tooltipBeakSide,
     tooltipFloatingStyle,
     tooltipStyles,
 } from "./style";
@@ -58,9 +52,7 @@ export function Tooltip({
     };
 
     const tipColor = componentColorTokens.tooltip.default;
-    const bg = resolveColorTokenValue(tipColor.background);
     const fg = resolveColorTokenValue(tipColor.foreground);
-    const borderCol = resolveColorTokenValue(tipColor.border);
 
     const clearTimer = () => {
         if (showTimer.current != null) {
@@ -148,19 +140,6 @@ export function Tooltip({
                         >
                             {content}
                         </div>
-                        <FloatingSurface
-                            panelRef={panelRef}
-                            side={tooltipBeakSide(position)}
-                            align={tooltipAlignKey(align)}
-                            radius={borderRadii.roundedMedium}
-                            beakWidth={componentSizes.tooltipBeakWidth}
-                            beakHeight={componentSizes.tooltipBeakHeight}
-                            tipRadius={componentSizes.tooltipBeakTipRadius}
-                            beakInsetStart={TOOLTIP_BEAK_INSET}
-                            beakInsetEnd={TOOLTIP_BEAK_INSET}
-                            backgroundColor={bg}
-                            borderColor={borderCol}
-                        />
                     </div>
                 </div>
             )}

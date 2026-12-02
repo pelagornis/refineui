@@ -15,5 +15,5 @@ export interface TimeInputProps extends Omit<ButtonHTMLAttributes<HTMLButtonElem
     error?: boolean;
     success?: boolean;
     fullWidth?: boolean;
-    size?: "sm" | "md" | "lg";
+    size?: "xs" | "sm" | "md" | "lg" | "xl";
 }

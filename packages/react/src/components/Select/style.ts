@@ -79,13 +79,17 @@ export const selectStyles = {
 } as const;
 
 const triggerMinHeight: Record<SelectSize, string> = {
+    xs: "min-h-refineui-button-min-height-xs",
     sm: "min-h-refineui-button-min-height-sm",
     md: "min-h-refineui-button-min-height-md",
     lg: "min-h-refineui-button-min-height-lg",
+    xl: "min-h-refineui-button-min-height-xl",
 };
 
 export const selectTriggerSizeClass: Record<SelectSize, string> = {
+    xs: [triggerMinHeight.xs, sizedComponentTextClass(componentTypographyTokens.select.trigger, "xs")].join(" "),
     sm: [triggerMinHeight.sm, sizedComponentTextClass(componentTypographyTokens.select.trigger, "sm")].join(" "),
     md: [triggerMinHeight.md, sizedComponentTextClass(componentTypographyTokens.select.trigger, "md")].join(" "),
     lg: [triggerMinHeight.lg, sizedComponentTextClass(componentTypographyTokens.select.trigger, "lg")].join(" "),
+    xl: [triggerMinHeight.xl, sizedComponentTextClass(componentTypographyTokens.select.trigger, "xl")].join(" "),
 };

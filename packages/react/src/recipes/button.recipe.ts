@@ -19,15 +19,19 @@ const buttonVariantClass: Record<ButtonVariant, string> = {
 };
 
 const buttonLabelSizeClass: Record<ButtonSize, string> = {
+    xs: `min-h-refineui-button-min-height-xs gap-refineui-size-xx-small rounded-refineui-medium px-refineui-size-small py-refineui-size-xxx-small ${sizedComponentTextClass(componentTypographyTokens.button, "xs")}`,
     sm: `min-h-refineui-button-min-height-sm gap-refineui-size-xx-small rounded-refineui-large px-refineui-size-medium py-refineui-size-xx-small ${sizedComponentTextClass(componentTypographyTokens.button, "sm")}`,
     md: `min-h-refineui-button-min-height-md gap-refineui-size-xx-small rounded-refineui-x-large px-refineui-size-medium py-refineui-size-x-small ${sizedComponentTextClass(componentTypographyTokens.button, "md")}`,
     lg: `min-h-refineui-button-min-height-lg gap-refineui-size-xx-small rounded-refineui-xx-large px-refineui-size-large py-refineui-size-medium ${sizedComponentTextClass(componentTypographyTokens.button, "lg")}`,
+    xl: `min-h-refineui-button-min-height-xl gap-refineui-size-x-small rounded-refineui-xx-large px-refineui-size-x-large py-refineui-size-large ${sizedComponentTextClass(componentTypographyTokens.button, "xl")}`,
 };
 
 const buttonIconSizeClass: Record<ButtonSize, string> = {
+    xs: "min-h-refineui-button-min-height-xs min-w-refineui-button-min-height-xs shrink-0 gap-0 rounded-refineui-medium p-refineui-size-xxx-small leading-none",
     sm: "min-h-refineui-button-min-height-sm min-w-refineui-button-min-height-sm shrink-0 gap-0 rounded-refineui-large p-refineui-size-xx-small leading-none",
     md: "min-h-refineui-button-min-height-md min-w-refineui-button-min-height-md shrink-0 gap-0 rounded-refineui-x-large p-refineui-size-x-small leading-none",
     lg: "min-h-refineui-button-min-height-lg min-w-refineui-button-min-height-lg shrink-0 gap-0 rounded-refineui-xx-large p-refineui-size-medium leading-none",
+    xl: "min-h-refineui-button-min-height-xl min-w-refineui-button-min-height-xl shrink-0 gap-0 rounded-refineui-xx-large p-refineui-size-large leading-none",
 };
 
 export const buttonRecipe = defineRecipe({
@@ -40,9 +44,11 @@ export const buttonRecipe = defineRecipe({
             icon: "",
         },
         size: {
+            xs: "",
             sm: "",
             md: "",
             lg: "",
+            xl: "",
         },
     },
     compoundVariants: [

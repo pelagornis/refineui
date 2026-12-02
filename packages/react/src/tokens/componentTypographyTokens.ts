@@ -8,18 +8,22 @@ import { semanticTextToken } from "@refineui/utilities";
 
 const role = (name: SemanticTextName) => semanticTextToken(name);
 
-export type ControlSize = "sm" | "md" | "lg";
+export type ControlSize = "xs" | "sm" | "md" | "lg" | "xl";
 
 export const componentTypographyTokens = {
     formControl: {
+        xs: role("bodyXs"),
         sm: role("bodySm"),
         md: role("bodyMd"),
         lg: role("bodyLg"),
+        xl: role("bodyLg"),
     },
     label: {
+        xs: role("labelSm"),
         sm: role("labelSm"),
         md: role("labelMd"),
         lg: role("labelLg"),
+        xl: role("labelLg"),
     },
     labelCompanion: {
         label: role("labelMd"),
@@ -40,9 +44,11 @@ export const componentTypographyTokens = {
         },
     },
     button: {
+        xs: role("bodyXs"),
         sm: role("bodySm"),
         md: role("bodyLg"),
         lg: role("subtitleLg"),
+        xl: role("subtitleLg"),
     },
     link: role("bodyLg"),
     breadcrumb: {
@@ -79,9 +85,11 @@ export const componentTypographyTokens = {
         group: role("captionLg"),
         /** Row text follows the Command size, like Tree rows. */
         item: {
+            xs: role("bodyXs"),
             sm: role("bodySm"),
             md: role("bodyMd"),
             lg: role("bodyLg"),
+            xl: role("bodyLg"),
         },
         empty: role("bodyXs"),
         shortcut: role("bodyXs"),
@@ -156,9 +164,11 @@ export const componentTypographyTokens = {
     select: {
         /** Trigger density matches Navigation Menu (`captionLg` at md). */
         trigger: {
+            xs: role("captionSm"),
             sm: role("captionMd"),
             md: role("captionLg"),
             lg: role("bodyMd"),
+            xl: role("bodyLg"),
         },
         label: role("captionLg"),
         item: role("bodyMd"),

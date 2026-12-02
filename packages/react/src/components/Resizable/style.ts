@@ -2,7 +2,7 @@ import { clsx } from "clsx";
 
 /**
  * Resizable — accessible panel group + separator handle.
- * Hit target stays generous; withHandle draws a short center bar only.
+ * Hit target stays transparent; `withHandle` draws a short center grip only.
  * Focus matches hover (no separate focus color / ring).
  */
 export const resizableStyles = {
@@ -18,12 +18,11 @@ export const resizableStyles = {
         "transition-colors duration-[var(--refineui-motion-duration-fast)]",
         "data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
     ),
-    /** Hit area only — no full-length rule when showing the center bar. */
     handleHorizontal: "h-full w-[var(--refineui-size-foundation-size-120)] cursor-col-resize",
     handleVertical: "h-[var(--refineui-size-foundation-size-120)] w-full cursor-row-resize",
 
     /**
-     * Center bar affordance (`withHandle`).
+     * Center grip affordance (`withHandle`).
      * Horizontal group → vertical bar; vertical group → horizontal bar.
      */
     grip: clsx(

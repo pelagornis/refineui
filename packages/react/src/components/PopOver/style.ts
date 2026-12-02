@@ -7,11 +7,8 @@ export const popoverStyles = {
     floatingRoot: "absolute z-refineui-popup",
     panelWrap: "relative inline-block",
     panelWrapSurface: "min-w-refineui-popover-panel-width",
-    /** Fill, stroke, and shadow come from `FloatingSurface`; the transparent border keeps the box size. */
     panel: "relative z-10 box-border outline-none",
-    // Fill and blur come only from the masked FloatingSurface (surfaceFrosted + surfaceFrost,
-    // same as Menu). Blurring the panel too would blur the frosted fill a second time.
-    panelSurface: "min-w-refineui-popover-panel-width rounded-refineui-xx-large border-refineui-hairline border-transparent",
+    panelSurface: "rounded-refineui-xx-large border-refineui-hairline border-refineui-alias-border-default bg-refineui-alias-surface-frosted shadow-refineui-2 backdrop-blur-refineui-surface-frost",
     motion: "transition-[opacity,transform] duration-[var(--refineui-motion-duration-fast)] ease-[var(--refineui-motion-easing-emphasized)] motion-reduce:transition-none",
 } as const;
 

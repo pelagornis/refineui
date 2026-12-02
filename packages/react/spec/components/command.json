@@ -20,9 +20,11 @@
   },
   "variants": {
     "size": [
+      "xs",
       "sm",
       "md",
-      "lg"
+      "lg",
+      "xl"
     ]
   },
   "states": {

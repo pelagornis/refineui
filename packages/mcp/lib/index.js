@@ -9,7 +9,7 @@ import {
   listTokenCategories,
   normalizeSlug,
   searchDocs
-} from "./chunk-LHJP2JIM.js";
+} from "./chunk-6R3ZVVNO.js";
 export {
   DESIGN_RULES,
   getDesignMd,

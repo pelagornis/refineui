@@ -4,7 +4,7 @@ import type { ButtonHTMLAttributes } from "react";
 export type ButtonVariant = "primary" | "secondary" | "outline" | "ghost";
 
 /** Web Kit Size — Small / Medium / Large */
-export type ButtonSize = "sm" | "md" | "lg";
+export type ButtonSize = "xs" | "sm" | "md" | "lg" | "xl";
 
 /** Web Kit Layout — Label / Icon-only (MCP `Layout=Icon`). */
 export type ButtonLayout = "label" | "icon";

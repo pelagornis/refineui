@@ -16,9 +16,11 @@
       "ghost"
     ],
     "size": [
+      "xs",
       "sm",
       "md",
-      "lg"
+      "lg",
+      "xl"
     ],
     "layout": [
       "label",

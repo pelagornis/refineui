@@ -1,5 +1,6 @@
 import { clsx } from "clsx";
 import type { FormControlSize } from "../../formControlSizes";
+import { semanticTextClass } from "../../typography";
 
 /**
  * InputOTP — independent soft square `<input>` cells with gap. No merged shell.
@@ -34,7 +35,9 @@ export const inputOtpStyles = {
 } as const;
 
 export const inputOtpSlotSizeClass: Record<FormControlSize, string> = {
+    xs: `size-refineui-control-height-xs rounded-refineui-medium p-0 ${semanticTextClass("bodyLg")}`,
     sm: "size-refineui-control-height-sm rounded-refineui-large p-0 [font-family:var(--refineui-typography-sub-title-1-font-family)] text-[length:var(--refineui-typography-sub-title-1-font-size)] font-[var(--refineui-typography-sub-title-1-font-weight)] leading-[var(--refineui-typography-sub-title-1-line-height)]",
     md: "size-refineui-control-height-md rounded-refineui-x-large p-0 [font-family:var(--refineui-typography-title-3-font-family)] text-[length:var(--refineui-typography-title-3-font-size)] font-[var(--refineui-typography-title-3-font-weight)] leading-[var(--refineui-typography-title-3-line-height)]",
     lg: "size-refineui-control-height-lg rounded-refineui-xx-large p-0 [font-family:var(--refineui-typography-title-2-font-family)] text-[length:var(--refineui-typography-title-2-font-size)] font-[var(--refineui-typography-title-2-font-weight)] leading-[var(--refineui-typography-title-2-line-height)]",
+    xl: "size-refineui-control-height-xl rounded-refineui-xx-large p-0 [font-family:var(--refineui-typography-title-2-font-family)] text-[length:var(--refineui-typography-title-2-font-size)] font-[var(--refineui-typography-title-2-font-weight)] leading-[var(--refineui-typography-title-2-line-height)]",
 };

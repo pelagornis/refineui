@@ -23,7 +23,7 @@ export interface SearchFieldProps extends Omit<HTMLAttributes<HTMLDivElement>, "
      * `plain` only takes the size's typography and icon sizes.
      * @default "md"
      */
-    size?: "sm" | "md" | "lg";
+    size?: "xs" | "sm" | "md" | "lg" | "xl";
     /** Forwarded to the inner input. */
     id?: string;
     /** Accessible name for the search input. */

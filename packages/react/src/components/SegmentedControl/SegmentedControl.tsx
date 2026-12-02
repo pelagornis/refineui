@@ -6,10 +6,10 @@ import {
     useCallback,
     useContext,
     useEffect,
+    useLayoutEffect,
     useMemo,
     useRef,
     useState,
-    useLayoutEffect,
 } from "react";
 import { segmentedControlStyles } from "./style";
 import type { SegmentedControlItemProps, SegmentedControlProps } from "./types";
@@ -23,6 +23,7 @@ type SegmentedControlContextValue = {
     selectedValue: string;
     setSelectedValue: (next: string) => void;
     groupRef: RefObject<HTMLDivElement | null>;
+    disabled: boolean;
 };
 
 const SegmentedControlContext = createContext<SegmentedControlContextValue | null>(null);
@@ -33,18 +34,15 @@ function useSegmentedControlContext(component: string): SegmentedControlContextV
     return v;
 }
 
-type IndicatorBox = {
-    left: number;
-    width: number;
-    ready: boolean;
-};
-
 export function SegmentedControl({
     children,
     className,
     defaultValue = "",
     value: valueControlled,
     onValueChange,
+    size = "md",
+    block = false,
+    disabled = false,
     ...props
 }: SegmentedControlProps) {
     const isControlled = valueControlled !== undefined;
@@ -66,79 +64,42 @@ export function SegmentedControl({
             selectedValue,
             setSelectedValue,
             groupRef,
+            disabled,
         }),
-        [selectedValue, setSelectedValue],
+        [selectedValue, setSelectedValue, disabled],
     );
 
-    const [indicator, setIndicator] = useState<IndicatorBox>({
-        left: 0,
-        width: 0,
-        ready: false,
-    });
+    const [indicator, setIndicator] = useState({ left: 0, width: 0, ready: false });
     const [animate, setAnimate] = useState(false);
-    const hasMeasuredRef = useRef(false);
-
+    const measured = useRef(false);
     const updateIndicator = useCallback(() => {
-        const group = groupRef.current;
-        if (!group) return;
-        const selected = group.querySelector<HTMLElement>(
-            `${ITEM_SELECTOR}[data-selected="true"]`,
-        );
+        const selected = groupRef.current?.querySelector<HTMLElement>(`${ITEM_SELECTOR}[data-selected="true"]`);
         if (!selected) {
-            hasMeasuredRef.current = false;
+            measured.current = false;
             setAnimate(false);
-            setIndicator((prev) => ({ ...prev, width: 0, ready: false }));
+            setIndicator({ left: 0, width: 0, ready: false });
             return;
         }
-        setIndicator({
-            left: selected.offsetLeft,
-            width: selected.offsetWidth,
-            ready: true,
-        });
+        setIndicator({ left: selected.offsetLeft, width: selected.offsetWidth, ready: true });
     }, []);
-
-    useIsomorphicLayoutEffect(() => {
-        updateIndicator();
-    }, [updateIndicator, selectedValue, children]);
-
-    // Enable transitions only after the first committed paint with geometry.
+    useIsomorphicLayoutEffect(() => { updateIndicator(); }, [updateIndicator, selectedValue, children]);
     useEffect(() => {
-        if (!indicator.ready || hasMeasuredRef.current) return;
-        hasMeasuredRef.current = true;
-        let raf2 = 0;
-        const raf1 = requestAnimationFrame(() => {
-            raf2 = requestAnimationFrame(() => setAnimate(true));
-        });
-        return () => {
-            cancelAnimationFrame(raf1);
-            cancelAnimationFrame(raf2);
-        };
+        if (!indicator.ready || measured.current) return;
+        measured.current = true;
+        let second = 0;
+        const first = requestAnimationFrame(() => { second = requestAnimationFrame(() => setAnimate(true)); });
+        return () => { cancelAnimationFrame(first); cancelAnimationFrame(second); };
     }, [indicator.ready]);
-
     useEffect(() => {
         const group = groupRef.current;
         if (!group) return;
-
-        const ro = new ResizeObserver(() => {
-            updateIndicator();
-        });
-        ro.observe(group);
-        for (const item of Array.from(group.querySelectorAll(ITEM_SELECTOR))) {
-            ro.observe(item);
-        }
-
+        const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(updateIndicator);
+        observer?.observe(group);
+        group.querySelectorAll(ITEM_SELECTOR).forEach((item) => observer?.observe(item));
         window.addEventListener("resize", updateIndicator);
-
-        return () => {
-            ro.disconnect();
-            window.removeEventListener("resize", updateIndicator);
-        };
+        return () => { observer?.disconnect(); window.removeEventListener("resize", updateIndicator); };
     }, [updateIndicator, children]);
-
-    const indicatorStyle: CSSProperties = {
-        width: indicator.width,
-        transform: `translate3d(${indicator.left}px, 0, 0)`,
-    };
+    const indicatorStyle: CSSProperties = { width: indicator.width, transform: `translate3d(${indicator.left}px, 0, 0)` };
 
     return (
         <SegmentedControlContext.Provider value={ctx}>
@@ -148,21 +109,13 @@ export function SegmentedControl({
                 data-ready={indicator.ready ? "true" : "false"}
                 role="radiogroup"
                 aria-orientation="horizontal"
+                aria-disabled={disabled || undefined}
+                data-size={size}
+                data-block={block || undefined}
                 className={clsx(segmentedControlStyles.root, className)}
                 {...props}
             >
-                {/*
-                  Geometry + `data-ready` / `data-animate` drive visibility & motion in refineui.css.
-                  Until ready, selected item keeps a brand fill so SSR/first paint is not blank.
-                */}
-                <div
-                    data-refineui="segmented-control-indicator"
-                    data-ready={indicator.ready ? "true" : undefined}
-                    data-animate={animate ? "true" : undefined}
-                    aria-hidden
-                    className={segmentedControlStyles.indicator}
-                    style={indicatorStyle}
-                />
+                <div data-refineui="segmented-control-indicator" data-ready={indicator.ready ? "true" : undefined} data-animate={animate ? "true" : undefined} aria-hidden className={segmentedControlStyles.indicator} style={indicatorStyle} />
                 {children}
             </div>
         </SegmentedControlContext.Provider>
@@ -171,10 +124,11 @@ export function SegmentedControl({
 
 export const SegmentedControlItem = forwardRef<HTMLButtonElement, SegmentedControlItemProps>(
     function SegmentedControlItem(
-        { value, disabled, className, children, onKeyDown, onClick, ...rest },
+        { value, disabled: itemDisabled, className, children, onKeyDown, onClick, ...rest },
         ref,
     ) {
         const ctx = useSegmentedControlContext("SegmentedControlItem");
+        const disabled = ctx.disabled || itemDisabled;
         const selected = ctx.selectedValue === value;
 
         const moveSelection = useCallback(

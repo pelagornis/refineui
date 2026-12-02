@@ -2,15 +2,19 @@ import { iconSizes } from "@refineui/tokens";
 import { formControlRowShellSizeClass, formControlTypoClass, type FormControlSize } from "../../formControlSizes";
 
 export const searchFieldLeadingIconSize: Record<FormControlSize, number> = {
+    xs: iconSizes.xsmall,
     sm: iconSizes.small,
     md: iconSizes.medium,
     lg: iconSizes.large,
+    xl: iconSizes.xlarge,
 };
 
 export const searchFieldClearIconSize: Record<FormControlSize, number> = {
+    xs: iconSizes.xsmall,
     sm: iconSizes.xsmall,
     md: iconSizes.small,
     lg: iconSizes.small,
+    xl: iconSizes.medium,
 };
 
 export const searchFieldStyles = {
@@ -31,12 +35,12 @@ export const searchFieldStyles = {
     rootDisabled:
         "border-refineui-alias-border-disabled bg-refineui-alias-background-surface-disabled",
     rootPlainDisabled: "bg-transparent",
-    icon: "inline-flex shrink-0 items-center justify-center text-refineui-alias-foreground-tertiary",
+    icon: "inline-flex shrink-0 items-center justify-center self-center leading-none text-refineui-alias-foreground-tertiary [&>span]:justify-center [&>span]:leading-none [&>[data-refineui=web-icon]]:translate-y-refineui-foundation-size-10 [&>svg]:block",
     iconDisabled: "text-refineui-alias-foreground-disabled",
     input:
         "min-w-0 flex-1 appearance-none border-none bg-transparent p-0 text-refineui-alias-foreground-primary outline-none placeholder:text-refineui-alias-foreground-placeholder disabled:cursor-not-allowed disabled:text-refineui-alias-foreground-disabled [&::-webkit-search-decoration]:appearance-none [&::-webkit-search-cancel-button]:appearance-none [&::-webkit-search-results-button]:appearance-none [&::-webkit-search-results-decoration]:appearance-none",
     clear:
-        "inline-flex shrink-0 cursor-pointer items-center justify-center border-none bg-transparent p-0 leading-none text-refineui-alias-foreground-tertiary hover:text-refineui-alias-foreground-primary active:transform-none",
+        "inline-flex shrink-0 cursor-pointer items-center justify-center self-center border-none bg-transparent p-0 leading-none text-refineui-alias-foreground-tertiary hover:text-refineui-alias-foreground-primary active:transform-none [&>span]:justify-center [&>span]:leading-none [&>[data-refineui=web-icon]]:translate-y-refineui-foundation-size-10 [&>svg]:block",
     clearDisabled: "cursor-not-allowed text-refineui-alias-foreground-disabled",
 } as const;
 

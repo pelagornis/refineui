@@ -8,7 +8,7 @@ export interface SpinButtonProps extends Omit<HTMLAttributes<HTMLDivElement>, "o
     max?: number;
     step?: number;
     /** Field size — shares Input / Select control height tokens (`sm` / `md` / `lg`). */
-    size?: "sm" | "md" | "lg";
+    size?: "xs" | "sm" | "md" | "lg" | "xl";
     disabled?: boolean;
 }
 

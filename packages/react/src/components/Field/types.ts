@@ -2,7 +2,7 @@ import type { HTMLAttributes, ReactNode } from "react";
 import type { LabelProps, LabelRequiredProps } from "../Label/types";
 
 export interface FieldProps extends HTMLAttributes<HTMLDivElement> {
-    size?: "sm" | "md" | "lg";
+    size?: "xs" | "sm" | "md" | "lg" | "xl";
 }
 
 /** Same surface as `Label`; `size` defaults from nearest `Field`. */

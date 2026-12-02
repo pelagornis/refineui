@@ -5,17 +5,6 @@ import { componentTypographyTokens } from "../../tokens/componentTypographyToken
 import { buildSemanticTextClassMap, componentTextClass } from "../../typography";
 import type { CSSProperties } from "react";
 
-export type NormalizedAvatarSize =
-    | "xxxsmall"
-    | "xxsmall"
-    | "xsmall"
-    | "small"
-    | "medium"
-    | "large"
-    | "xlarge"
-    | "xxlarge"
-    | "xxxlarge";
-
 export type AvatarSize =
     | "3xs"
     | "2xs"
@@ -26,22 +15,6 @@ export type AvatarSize =
     | "xl"
     | "2xl"
     | "3xl";
-
-const avatarSizeAliasMap: Record<AvatarSize, NormalizedAvatarSize> = {
-    "3xs": "xxxsmall",
-    "2xs": "xxsmall",
-    xs: "xsmall",
-    sm: "small",
-    md: "medium",
-    lg: "large",
-    xl: "xlarge",
-    "2xl": "xxlarge",
-    "3xl": "xxxlarge",
-};
-
-export function normalizeAvatarSize(size: AvatarSize): NormalizedAvatarSize {
-    return avatarSizeAliasMap[size];
-}
 
 /** MCP / Figma `Avatar` `layout` */
 export type AvatarLayout = "image" | "icon" | "initials";
@@ -91,55 +64,67 @@ export function normalizeAvatarColor(layout: AvatarLayout | undefined, color: Av
 }
 
 /** Figma `Global/Size/{n}` → CSS var (Avatar shell — do not rely only on Tailwind `size-*`). */
-export const avatarSizeVar: Record<NormalizedAvatarSize, string> = {
-    xxxsmall: "var(--refineui-size-foundation-size-160)",
-    xxsmall: "var(--refineui-size-foundation-size-200)",
-    xsmall: "var(--refineui-size-foundation-size-240)",
-    small: "var(--refineui-size-foundation-size-280)",
-    medium: "var(--refineui-size-foundation-size-320)",
-    large: "var(--refineui-size-foundation-size-360)",
-    xlarge: "var(--refineui-size-foundation-size-480)",
-    xxlarge: "var(--refineui-size-foundation-size-540)",
-    xxxlarge: "var(--refineui-size-foundation-size-600)",
+export const avatarSizeVar: Record<AvatarSize, string> = {
+    "3xs": "var(--refineui-size-foundation-size-160)",
+    "2xs": "var(--refineui-size-foundation-size-200)",
+    xs: "var(--refineui-size-foundation-size-240)",
+    sm: "var(--refineui-size-foundation-size-280)",
+    md: "var(--refineui-size-foundation-size-320)",
+    lg: "var(--refineui-size-foundation-size-360)",
+    xl: "var(--refineui-size-foundation-size-480)",
+    "2xl": "var(--refineui-size-foundation-size-540)",
+    "3xl": "var(--refineui-size-foundation-size-600)",
 };
 
 /** Tailwind mirror of `avatarSizeVar` (optional; var styles are authoritative). */
-export const avatarSizeDim: Record<NormalizedAvatarSize, string> = {
-    xxxsmall: "size-refineui-foundation-size-160",
-    xxsmall: "size-refineui-foundation-size-200",
-    xsmall: "size-refineui-foundation-size-240",
-    small: "size-refineui-foundation-size-280",
-    medium: "size-refineui-foundation-size-320",
-    large: "size-refineui-foundation-size-360",
-    xlarge: "size-refineui-foundation-size-480",
-    xxlarge: "size-refineui-foundation-size-540",
-    xxxlarge: "size-refineui-foundation-size-600",
+export const avatarSizeDim: Record<AvatarSize, string> = {
+    "3xs": "size-refineui-foundation-size-160",
+    "2xs": "size-refineui-foundation-size-200",
+    xs: "size-refineui-foundation-size-240",
+    sm: "size-refineui-foundation-size-280",
+    md: "size-refineui-foundation-size-320",
+    lg: "size-refineui-foundation-size-360",
+    xl: "size-refineui-foundation-size-480",
+    "2xl": "size-refineui-foundation-size-540",
+    "3xl": "size-refineui-foundation-size-600",
 };
 
-export const avatarTypoNeutral = buildSemanticTextClassMap(
+const avatarTypoNeutralByToken = buildSemanticTextClassMap(
     componentTypographyTokens.avatar.initialsNeutral,
 );
 
-export const avatarIconSlotSize: Record<NormalizedAvatarSize, number> = {
-    xxxsmall: iconSizes.xxsmall,
-    xxsmall: iconSizes.xsmall,
-    xsmall: iconSizes.small,
-    small: iconSizes.small,
-    medium: iconSizes.medium,
-    large: iconSizes.medium,
-    xlarge: iconSizes.large,
-    xxlarge: iconSizes.xlarge,
-    xxxlarge: iconSizes.xxlarge,
+export const avatarTypoNeutral: Record<AvatarSize, string> = {
+    "3xs": avatarTypoNeutralByToken.xxxsmall,
+    "2xs": avatarTypoNeutralByToken.xxsmall,
+    xs: avatarTypoNeutralByToken.xsmall,
+    sm: avatarTypoNeutralByToken.small,
+    md: avatarTypoNeutralByToken.medium,
+    lg: avatarTypoNeutralByToken.large,
+    xl: avatarTypoNeutralByToken.xlarge,
+    "2xl": avatarTypoNeutralByToken.xxlarge,
+    "3xl": avatarTypoNeutralByToken.xxxlarge,
+};
+
+export const avatarIconSlotSize: Record<AvatarSize, number> = {
+    "3xs": iconSizes.xxsmall,
+    "2xs": iconSizes.xsmall,
+    xs: iconSizes.small,
+    sm: iconSizes.small,
+    md: iconSizes.medium,
+    lg: iconSizes.medium,
+    xl: iconSizes.large,
+    "2xl": iconSizes.xlarge,
+    "3xl": iconSizes.xxlarge,
 };
 
 export const AVATAR_INNER_MASK =
     "relative flex size-full min-h-0 min-w-0 items-center justify-center overflow-hidden rounded-refineui-circle";
 
-function initialsAccentTypo(size: NormalizedAvatarSize): string {
+function initialsAccentTypo(size: AvatarSize): string {
     const tokens = componentTypographyTokens.avatar.initialsAccent;
-    if (size === "xxxlarge") return componentTextClass(tokens.xxxlarge);
-    if (size === "xxlarge") return componentTextClass(tokens.xxlarge);
-    if (size === "xlarge") return componentTextClass(tokens.xlarge);
+    if (size === "3xl") return componentTextClass(tokens.xxxlarge);
+    if (size === "2xl") return componentTextClass(tokens.xxlarge);
+    if (size === "xl") return componentTextClass(tokens.xlarge);
     return componentTextClass(tokens.default);
 }
 
@@ -192,7 +177,7 @@ export function resolveAvatarShellStyle(
 
 export function resolveAvatarShellColorLayer(
     _color: AvatarColor,
-    size: NormalizedAvatarSize,
+    size: AvatarSize,
     layout: AvatarLayout | undefined,
 ): string {
     if (layout === "initials") {
@@ -215,80 +200,92 @@ export const defaultPersonIconColor: Record<AvatarColorIcon, string> = {
 };
 
 /** `AvatarOverflow` more-horizontal */
-export const avatarOverflowIconSize: Record<NormalizedAvatarSize, number> = {
-    xxxsmall: iconSizes.xsmall,
-    xxsmall: iconSizes.xsmall,
-    xsmall: iconSizes.small,
-    small: iconSizes.small,
-    medium: iconSizes.medium,
-    large: iconSizes.medium,
-    xlarge: iconSizes.large,
-    xxlarge: iconSizes.xlarge,
-    xxxlarge: iconSizes.xxlarge,
+export const avatarOverflowIconSize: Record<AvatarSize, number> = {
+    "3xs": iconSizes.xsmall,
+    "2xs": iconSizes.xsmall,
+    xs: iconSizes.small,
+    sm: iconSizes.small,
+    md: iconSizes.medium,
+    lg: iconSizes.medium,
+    xl: iconSizes.large,
+    "2xl": iconSizes.xlarge,
+    "3xl": iconSizes.xxlarge,
 };
 
 /** `AvatarGroup` `layout="spread"` — Web Kit `Avatar` Spread `69:3007` */
-export const avatarSpreadGap: Record<NormalizedAvatarSize, string> = {
-    xxxsmall: "gap-refineui-size-xx-small",
-    xxsmall: "gap-refineui-size-xx-small",
-    xsmall: "gap-refineui-size-x-small",
-    small: "gap-refineui-size-medium",
-    medium: "gap-refineui-size-medium",
-    large: "gap-refineui-size-large",
-    xlarge: "gap-refineui-size-large",
-    xxlarge: "gap-refineui-size-x-large",
-    xxxlarge: "gap-refineui-size-x-large",
+export const avatarSpreadGap: Record<AvatarSize, string> = {
+    "3xs": "gap-refineui-size-xx-small",
+    "2xs": "gap-refineui-size-xx-small",
+    xs: "gap-refineui-size-x-small",
+    sm: "gap-refineui-size-medium",
+    md: "gap-refineui-size-medium",
+    lg: "gap-refineui-size-large",
+    xl: "gap-refineui-size-large",
+    "2xl": "gap-refineui-size-x-large",
+    "3xl": "gap-refineui-size-x-large",
 };
 
-export const avatarGroupCountTypo = buildSemanticTextClassMap(
+const avatarGroupCountTypoByToken = buildSemanticTextClassMap(
     componentTypographyTokens.avatar.groupCount,
 );
 
-export const avatarStatusPosition: Record<NormalizedAvatarSize, string> = {
-    xxxsmall: "bottom-0 end-0",
-    xxsmall: "bottom-0 end-0",
-    xsmall: "bottom-px end-px",
-    small: "bottom-px end-px",
-    medium: "bottom-px end-px",
-    large: "bottom-px end-px",
-    xlarge: "bottom-px end-px",
-    xxlarge: "bottom-0 end-0",
-    xxxlarge: "bottom-[-2px] end-[-2px]",
+export const avatarGroupCountTypo: Record<AvatarSize, string> = {
+    "3xs": avatarGroupCountTypoByToken.xxxsmall,
+    "2xs": avatarGroupCountTypoByToken.xxsmall,
+    xs: avatarGroupCountTypoByToken.xsmall,
+    sm: avatarGroupCountTypoByToken.small,
+    md: avatarGroupCountTypoByToken.medium,
+    lg: avatarGroupCountTypoByToken.large,
+    xl: avatarGroupCountTypoByToken.xlarge,
+    "2xl": avatarGroupCountTypoByToken.xxlarge,
+    "3xl": avatarGroupCountTypoByToken.xxxlarge,
 };
 
-export const avatarStatusDim: Record<NormalizedAvatarSize, string> = {
-    xxxsmall: "size-refineui-foundation-size-40",
-    xxsmall: "size-refineui-foundation-size-60",
-    xsmall: "size-refineui-foundation-size-60",
-    small: "size-refineui-foundation-size-60",
-    medium: "size-refineui-foundation-size-80",
-    large: "size-refineui-foundation-size-100",
-    xlarge: "size-refineui-foundation-size-120",
-    xxlarge: "size-refineui-foundation-size-120",
-    xxxlarge: "size-refineui-avatar-status-xxxlarge",
+export const avatarStatusPosition: Record<AvatarSize, string> = {
+    "3xs": "bottom-0 end-0",
+    "2xs": "bottom-0 end-0",
+    xs: "bottom-px end-px",
+    sm: "bottom-px end-px",
+    md: "bottom-px end-px",
+    lg: "bottom-px end-px",
+    xl: "bottom-px end-px",
+    "2xl": "bottom-0 end-0",
+    "3xl": "bottom-[-2px] end-[-2px]",
+};
+
+export const avatarStatusDim: Record<AvatarSize, string> = {
+    "3xs": "size-refineui-foundation-size-40",
+    "2xs": "size-refineui-foundation-size-60",
+    xs: "size-refineui-foundation-size-60",
+    sm: "size-refineui-foundation-size-60",
+    md: "size-refineui-foundation-size-80",
+    lg: "size-refineui-foundation-size-100",
+    xl: "size-refineui-foundation-size-120",
+    "2xl": "size-refineui-foundation-size-120",
+    "3xl": "size-refineui-avatar-status-xxxlarge",
 };
 
 /** Status dot CSS vars — prevents SVG default ~300px when Tailwind `size-*` is missing. */
-export const avatarStatusSizeVar: Record<NormalizedAvatarSize, string> = {
-    xxxsmall: "var(--refineui-size-foundation-size-40)",
-    xxsmall: "var(--refineui-size-foundation-size-60)",
-    xsmall: "var(--refineui-size-foundation-size-60)",
-    small: "var(--refineui-size-foundation-size-60)",
-    medium: "var(--refineui-size-foundation-size-80)",
-    large: "var(--refineui-size-foundation-size-100)",
-    xlarge: "var(--refineui-size-foundation-size-120)",
-    xxlarge: "var(--refineui-size-foundation-size-120)",
-    xxxlarge: "var(--refineui-size-avatar-status-xxxlarge)",
+export const avatarStatusSizeVar: Record<AvatarSize, string> = {
+    "3xs": "var(--refineui-size-foundation-size-40)",
+    "2xs": "var(--refineui-size-foundation-size-60)",
+    xs: "var(--refineui-size-foundation-size-60)",
+    sm: "var(--refineui-size-foundation-size-60)",
+    md: "var(--refineui-size-foundation-size-80)",
+    lg: "var(--refineui-size-foundation-size-100)",
+    xl: "var(--refineui-size-foundation-size-120)",
+    "2xl": "var(--refineui-size-foundation-size-120)",
+    "3xl": "var(--refineui-size-avatar-status-xxxlarge)",
 };
 
-export const avatarStackOverlapCssVar: Record<NormalizedAvatarSize, string> = {
-    xxxsmall: "var(--refineui-size-foundation-size-40)",
-    xxsmall: "var(--refineui-size-foundation-size-40)",
-    xsmall: "var(--refineui-size-foundation-size-40)",
-    small: "var(--refineui-size-foundation-size-60)",
-    medium: "var(--refineui-size-foundation-size-60)",
-    large: "var(--refineui-size-foundation-size-80)",
-    xlarge: "var(--refineui-size-foundation-size-100)",
-    xxlarge: "var(--refineui-size-foundation-size-100)",
-    xxxlarge: "var(--refineui-size-foundation-size-120)",
+export const avatarStackOverlapCssVar: Record<AvatarSize, string> = {
+    "3xs": "var(--refineui-size-foundation-size-40)",
+    "2xs": "var(--refineui-size-foundation-size-40)",
+    xs: "var(--refineui-size-foundation-size-40)",
+    sm: "var(--refineui-size-foundation-size-60)",
+    md: "var(--refineui-size-foundation-size-60)",
+    lg: "var(--refineui-size-foundation-size-80)",
+    xl: "var(--refineui-size-foundation-size-100)",
+    "2xl": "var(--refineui-size-foundation-size-100)",
+    "3xl": "var(--refineui-size-foundation-size-120)",
 };

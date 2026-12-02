@@ -1,5 +1,11 @@
 # @refineui/tokens
 
+## 2.3.0
+
+### Minor Changes
+
+- Add extra-small and extra-large control sizes and refine segmented controls, floating surfaces, and icon alignment.
+
 ## 2.2.1
 
 ### Patch Changes

@@ -24,13 +24,15 @@
       "name": "size",
       "label": "size",
       "valueType": "enum",
-      "control": "segmented",
+      "control": "select",
       "options": [
+        "xs",
         "sm",
         "md",
-        "lg"
+        "lg",
+        "xl"
       ],
-      "defaultValue": "sm",
+      "defaultValue": "xs",
       "section": "variants"
     },
     {

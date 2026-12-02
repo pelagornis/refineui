@@ -90,6 +90,8 @@
     --spacing-refineui-button-min-height-lg: var(--refineui-size-button-min-height-lg);
     --spacing-refineui-button-min-height-md: var(--refineui-size-button-min-height-md);
     --spacing-refineui-button-min-height-sm: var(--refineui-size-button-min-height-sm);
+    --spacing-refineui-button-min-height-xl: var(--refineui-size-button-min-height-xl);
+    --spacing-refineui-button-min-height-xs: var(--refineui-size-button-min-height-xs);
     --spacing-refineui-calendar-day-size: var(--refineui-size-calendar-day-size);
     --spacing-refineui-calendar-min-width: var(--refineui-size-calendar-min-width);
     --spacing-refineui-chip-min-height-lg: var(--refineui-size-chip-min-height-lg);
@@ -99,6 +101,8 @@
     --spacing-refineui-control-height-lg: var(--refineui-size-control-height-lg);
     --spacing-refineui-control-height-md: var(--refineui-size-control-height-md);
     --spacing-refineui-control-height-sm: var(--refineui-size-control-height-sm);
+    --spacing-refineui-control-height-xl: var(--refineui-size-control-height-xl);
+    --spacing-refineui-control-height-xs: var(--refineui-size-control-height-xs);
     --spacing-refineui-control-textarea-min: var(--refineui-size-control-textarea-min);
     --spacing-refineui-control-touch-min: var(--refineui-size-control-touch-min);
     --spacing-refineui-dialog-max-height-viewport: var(--refineui-size-dialog-max-height-viewport);
@@ -107,6 +111,7 @@
     --spacing-refineui-divider-short-end: var(--refineui-size-divider-short-end);
     --spacing-refineui-dropdown-menu-width: var(--refineui-size-dropdown-menu-width);
     --spacing-refineui-foundation-size-100: var(--refineui-size-foundation-size-100);
+    --spacing-refineui-foundation-size-10: var(--refineui-size-foundation-size-10);
     --spacing-refineui-foundation-size-120: var(--refineui-size-foundation-size-120);
     --spacing-refineui-foundation-size-160: var(--refineui-size-foundation-size-160);
     --spacing-refineui-foundation-size-2000: var(--refineui-size-foundation-size-2000);
@@ -357,6 +362,9 @@
   }
   .inset-y-refineui-size-small {
     inset-block: var(--spacing-refineui-size-small);
+  }
+  .inset-y-refineui-size-xx-small {
+    inset-block: var(--spacing-refineui-size-xx-small);
   }
   .start-0 {
     inset-inline-start: calc(var(--spacing) * 0);
@@ -653,6 +661,14 @@
     width: var(--spacing-refineui-control-height-sm);
     height: var(--spacing-refineui-control-height-sm);
   }
+  .size-refineui-control-height-xl {
+    width: var(--spacing-refineui-control-height-xl);
+    height: var(--spacing-refineui-control-height-xl);
+  }
+  .size-refineui-control-height-xs {
+    width: var(--spacing-refineui-control-height-xs);
+    height: var(--spacing-refineui-control-height-xs);
+  }
   .size-refineui-divider-icon-slot {
     width: var(--spacing-refineui-divider-icon-slot);
     height: var(--spacing-refineui-divider-icon-slot);
@@ -793,6 +809,12 @@
   .h-refineui-control-height-sm {
     height: var(--spacing-refineui-control-height-sm);
   }
+  .h-refineui-control-height-xl {
+    height: var(--spacing-refineui-control-height-xl);
+  }
+  .h-refineui-control-height-xs {
+    height: var(--spacing-refineui-control-height-xs);
+  }
   .h-refineui-foundation-size-240 {
     height: var(--spacing-refineui-foundation-size-240);
   }
@@ -865,6 +887,12 @@
   .min-h-refineui-button-min-height-sm {
     min-height: var(--spacing-refineui-button-min-height-sm);
   }
+  .min-h-refineui-button-min-height-xl {
+    min-height: var(--spacing-refineui-button-min-height-xl);
+  }
+  .min-h-refineui-button-min-height-xs {
+    min-height: var(--spacing-refineui-button-min-height-xs);
+  }
   .min-h-refineui-calendar-day-size {
     min-height: var(--spacing-refineui-calendar-day-size);
   }
@@ -885,6 +913,12 @@
   }
   .min-h-refineui-control-height-sm {
     min-height: var(--spacing-refineui-control-height-sm);
+  }
+  .min-h-refineui-control-height-xl {
+    min-height: var(--spacing-refineui-control-height-xl);
+  }
+  .min-h-refineui-control-height-xs {
+    min-height: var(--spacing-refineui-control-height-xs);
   }
   .min-h-refineui-control-textarea-min {
     min-height: var(--spacing-refineui-control-textarea-min);
@@ -1023,6 +1057,12 @@
   }
   .min-w-refineui-button-min-height-sm {
     min-width: var(--spacing-refineui-button-min-height-sm);
+  }
+  .min-w-refineui-button-min-height-xl {
+    min-width: var(--spacing-refineui-button-min-height-xl);
+  }
+  .min-w-refineui-button-min-height-xs {
+    min-width: var(--spacing-refineui-button-min-height-xs);
   }
   .min-w-refineui-calendar-day-size {
     min-width: var(--spacing-refineui-calendar-day-size);
@@ -1971,9 +2011,6 @@
   .text-refineui-alias-foreground-link {
     color: var(--color-refineui-alias-foreground-link);
   }
-  .text-refineui-alias-foreground-on-brand {
-    color: var(--color-refineui-alias-foreground-on-brand);
-  }
   .text-refineui-alias-foreground-on-error {
     color: var(--color-refineui-alias-foreground-on-error);
   }
@@ -2875,6 +2912,9 @@
     --tw-ease: var(--refineui-motion-easing-emphasized);
     transition-timing-function: var(--refineui-motion-easing-emphasized);
   }
+  .data-\[block\=true\]\:w-full[data-block="true"] {
+    width: 100%;
+  }
   @media (hover: hover) {
     .group-hover\:data-\[checked\=false\]\:border-refineui-alias-border-subtle:is(:where(.group):hover *)[data-checked="false"] {
       border-color: var(--color-refineui-alias-border-subtle);
@@ -3323,12 +3363,11 @@
       background-color: var(--color-refineui-alias-foreground-secondary);
     }
   }
-  .data-\[ready\=false\]\:\[\&_\[data-refineui\=segmented-control-item\]\[data-selected\=true\]\]\:bg-refineui-alias-background-brand[data-ready="false"] [data-refineui=segmented-control-item][data-selected=true] {
-    background-color: var(--color-refineui-alias-background-brand);
+  .data-\[block\=true\]\:\[\&_\[data-refineui\=segmented-control-item\]\]\:flex-1[data-block="true"] [data-refineui=segmented-control-item] {
+    flex: 1;
   }
-  .data-\[ready\=false\]\:\[\&_\[data-refineui\=segmented-control-item\]\[data-selected\=true\]\]\:shadow-refineui-2[data-ready="false"] [data-refineui=segmented-control-item][data-selected=true] {
-    --tw-shadow: var(--refineui-elevation-2);
-    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  .data-\[ready\=false\]\:\[\&_\[data-refineui\=segmented-control-item\]\[data-selected\=true\]\]\:bg-refineui-alias-background-primary[data-ready="false"] [data-refineui=segmented-control-item][data-selected=true] {
+    background-color: var(--color-refineui-alias-background-primary);
   }
   @media (hover: hover) {
     .\[\&_\[data-refineui\=select-trigger\]\]\:hover\:border-refineui-alias-border-strong [data-refineui=select-trigger]:hover {
@@ -3722,12 +3761,22 @@
   .\[\&\>\[data-refineui\=scroll-area\]\>\[data-refineui\=scroll-area-scrollbar\]\[data-orientation\=vertical\]\]\:inset-y-\[calc\(var\(--refineui-command-list-radius\)\/2\)\] > [data-refineui=scroll-area] > [data-refineui=scroll-area-scrollbar][data-orientation=vertical] {
     inset-block: calc(var(--refineui-command-list-radius) / 2);
   }
+  .\[\&\>\[data-refineui\=web-icon\]\]\:translate-y-refineui-foundation-size-10 > [data-refineui=web-icon] {
+    --tw-translate-y: var(--spacing-refineui-foundation-size-10);
+    translate: var(--tw-translate-x) var(--tw-translate-y);
+  }
   .\[\&\>span\]\:shrink-0 > span {
     flex-shrink: 0;
+  }
+  .\[\&\>span\]\:justify-center > span {
+    justify-content: center;
   }
   .\[\&\>span\]\:leading-none > span {
     --tw-leading: 1;
     line-height: 1;
+  }
+  .\[\&\>svg\]\:block > svg {
+    display: block;
   }
   @media (hover: hover) {
     .hover\:\[\&\>td\]\:bg-refineui-alias-background-surface-hover:hover > td {
@@ -3831,6 +3880,24 @@
     .motion-reduce\:\[\&\[role\=status\]_\[data-refineui\=marker-content\]\]\:animate-none[role=status] [data-refineui=marker-content] {
       animation: none;
     }
+  }
+  [data-size=lg] .\[\[data-size\=lg\]_\&\]\:py-refineui-size-medium {
+    padding-block: var(--spacing-refineui-size-medium);
+  }
+  [data-size=sm] .\[\[data-size\=sm\]_\&\]\:py-refineui-size-xx-small {
+    padding-block: var(--spacing-refineui-size-xx-small);
+  }
+  [data-size=xl] .\[\[data-size\=xl\]_\&\]\:px-refineui-size-large {
+    padding-inline: var(--spacing-refineui-size-large);
+  }
+  [data-size=xl] .\[\[data-size\=xl\]_\&\]\:py-refineui-size-large {
+    padding-block: var(--spacing-refineui-size-large);
+  }
+  [data-size=xs] .\[\[data-size\=xs\]_\&\]\:px-refineui-size-small {
+    padding-inline: var(--spacing-refineui-size-small);
+  }
+  [data-size=xs] .\[\[data-size\=xs\]_\&\]\:py-refineui-size-xxx-small {
+    padding-block: var(--spacing-refineui-size-xxx-small);
   }
 }
 :root {
@@ -4011,15 +4078,19 @@
   --refineui-size-foundation-size-8500: 850px;
   --refineui-size-foundation-size-10000: 1000px;
   --refineui-size-avatar-status-xxxlarge: var(--refineui-size-foundation-size-140);
+  --refineui-size-button-min-height-xs: var(--refineui-size-foundation-size-240);
   --refineui-size-button-min-height-sm: var(--refineui-size-foundation-size-280);
   --refineui-size-button-min-height-md: var(--refineui-size-foundation-size-360);
   --refineui-size-button-min-height-lg: var(--refineui-size-foundation-size-480);
+  --refineui-size-button-min-height-xl: var(--refineui-size-foundation-size-600);
   --refineui-size-chip-min-height-sm: var(--refineui-size-foundation-size-200);
   --refineui-size-chip-min-height-md: var(--refineui-size-foundation-size-240);
   --refineui-size-chip-min-height-lg: var(--refineui-size-foundation-size-320);
   --refineui-size-control-height-sm: var(--refineui-size-foundation-size-360);
+  --refineui-size-control-height-xs: var(--refineui-size-foundation-size-320);
   --refineui-size-control-height-md: var(--refineui-size-foundation-size-440);
   --refineui-size-control-height-lg: var(--refineui-size-foundation-size-520);
+  --refineui-size-control-height-xl: var(--refineui-size-foundation-size-600);
   --refineui-size-control-touch-min: var(--refineui-size-foundation-size-440);
   --refineui-size-control-checkbox: var(--refineui-size-foundation-size-200);
   --refineui-size-control-checkbox-radio: var(--refineui-size-foundation-size-200);

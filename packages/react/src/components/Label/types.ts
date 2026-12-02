@@ -5,7 +5,7 @@ export interface LabelProps extends LabelHTMLAttributes<HTMLLabelElement> {
      * Convenience: appends `LabelRequired`. Prefer composing `<LabelRequired />` (same as Field).
      */
     required?: boolean;
-    size?: "sm" | "md" | "lg";
+    size?: "xs" | "sm" | "md" | "lg" | "xl";
     disabled?: boolean;
 }
 

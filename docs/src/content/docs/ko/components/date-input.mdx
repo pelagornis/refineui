@@ -44,7 +44,7 @@ const [date, setDate] = useState<Date>();
 />;
 ```
 
-비제어 방식에는 `defaultValue`를 사용하세요. `size="sm" | "md" | "lg"`는 `Input`과 같은 컨트롤 높이, 여백, 타이포그래피를 사용하며, 상위 `Field`의 크기도 상속합니다. `Input`처럼 `error`, `success`, `disabled` 상태를 전달할 수 있습니다.
+비제어 방식에는 `defaultValue`를 사용하세요. `size="xs" | "sm" | "md" | "lg" | "xl"`는 `Input`과 같은 컨트롤 높이, 여백, 타이포그래피를 사용하며, 상위 `Field`의 크기도 상속합니다. `Input`처럼 `error`, `success`, `disabled` 상태를 전달할 수 있습니다.
 
 ## API 레퍼런스
 
@@ -59,7 +59,7 @@ const [date, setDate] = useState<Date>();
   { prop: "placeholder", default: '"Select date" / "Select date range"', type: "string", description: "날짜를 선택하기 전 표시할 문구입니다." },
   { prop: "locale", default: "브라우저 locale", type: "string", description: "선택 날짜 표시에 사용할 locale입니다." },
   { prop: "weekStartsOn", default: "0", type: "0 | 1", description: "일요일 또는 월요일부터 한 주를 시작합니다." },
-  { prop: "size", default: '"lg"', type: '"sm" | "md" | "lg"', description: "Input과 동일한 컨트롤 크기입니다." },
+  { prop: "size", default: '"lg"', type: '"xs" | "sm" | "md" | "lg" | "xl"', description: "Input과 동일한 컨트롤 크기입니다." },
   { prop: "fullWidth", default: "false", type: "boolean", description: "트리거가 컨테이너 너비를 채우도록 합니다." },
   { prop: "error / success / disabled", default: "false", type: "boolean", description: "입력 상태와 사용 가능 여부입니다." }
 ]} /></div>

@@ -19,7 +19,6 @@ import {
     defaultPersonIconColor,
     avatarNeutralForegroundColor,
     normalizeAvatarColor,
-    normalizeAvatarSize,
     resolveAvatarShellColorLayer,
     resolveAvatarShellStyle,
     type AvatarColor,
@@ -28,7 +27,6 @@ import {
     type AvatarColorInitials,
     type AvatarLayout,
     type AvatarSize,
-    type NormalizedAvatarSize,
 } from "./avatarStyles";
 import { AvatarStatusGraphic } from "./avatarStatusGraphics";
 import { avatarStyles } from "./style";
@@ -44,11 +42,11 @@ import type {
     AvatarTextProps,
 } from "./types";
 
-const AvatarGroupContext = createContext<{ size: NormalizedAvatarSize; layout: "stack" | "spread" } | null>(null);
-const AvatarShellSizeContext = createContext<NormalizedAvatarSize | null>(null);
+const AvatarGroupContext = createContext<{ size: AvatarSize; layout: "stack" | "spread" } | null>(null);
+const AvatarShellSizeContext = createContext<AvatarSize | null>(null);
 
 export function AvatarIcon({ size: sizeProp, ...props }: AvatarIconProps) {
-    const shell = useContext(AvatarShellSizeContext) ?? "medium";
+    const shell = useContext(AvatarShellSizeContext) ?? "md";
     return <WebIcon size={sizeProp ?? avatarIconSlotSize[shell]} {...props} />;
 }
 
@@ -83,10 +81,10 @@ function parseAvatarSlots(nodes: readonly ReactNode[]): ParsedSlots {
     return { image, fallback, badge, icon, text, leading };
 }
 
-function initialsFromAlt(alt: string, layout: AvatarLayout | undefined, size: NormalizedAvatarSize): string {
+function initialsFromAlt(alt: string, layout: AvatarLayout | undefined, size: AvatarSize): string {
     const parts = alt.trim().split(/\s+/).filter(Boolean);
     const letters = parts.map((p) => p[0] ?? "").join("").toUpperCase();
-    const oneLetterTiers: readonly NormalizedAvatarSize[] = ["xxxsmall", "xxsmall", "xsmall"];
+    const oneLetterTiers: readonly AvatarSize[] = ["3xs", "2xs", "xs"];
     const max = layout === "initials" ? 2 : oneLetterTiers.includes(size) ? 1 : 2;
     return letters.slice(0, max);
 }
@@ -113,11 +111,10 @@ export function Avatar({
     ...props
 }: AvatarProps) {
     const [imageError, setImageError] = useState(false);
-    const normalizedSize = normalizeAvatarSize(size);
-    const box = avatarSizeVar[normalizedSize];
+    const box = avatarSizeVar[size];
     const { image, fallback, badge, icon, text, leading } = parseAvatarSlots(Children.toArray(children));
     const slotPreferredLayout: AvatarLayout = icon ? "icon" : text ? "initials" : "image";
-    const initials = initialsFromAlt(alt, layout ?? slotPreferredLayout, normalizedSize);
+    const initials = initialsFromAlt(alt, layout ?? slotPreferredLayout, size);
     const effectiveSrc = image?.props.src ?? src;
     const effectiveAlt = image?.props.alt ?? alt;
     const showingImage = Boolean(effectiveSrc && !imageError);
@@ -140,22 +137,22 @@ export function Avatar({
     const hasStatus = showStatus || isValidElement(badge);
 
     return (
-        <AvatarShellSizeContext.Provider value={normalizedSize}>
+        <AvatarShellSizeContext.Provider value={size}>
             <div
                 data-refineui="avatar"
                 data-avatar-color={effectiveColor}
                 data-avatar-layout={resolvedLayout}
                 data-show-status={hasStatus ? "true" : undefined}
-                className={clsx(avatarStyles.root, avatarSizeDim[normalizedSize], className)}
+                className={clsx(avatarStyles.root, avatarSizeDim[size], className)}
                 style={{ width: box, height: box, minWidth: box, minHeight: box, ...style }}
                 {...props}
             >
                 <div
                     className={clsx(
                         AVATAR_INNER_MASK,
-                        resolveAvatarShellColorLayer(effectiveColor, normalizedSize, resolvedLayout),
+                        resolveAvatarShellColorLayer(effectiveColor, size, resolvedLayout),
                         "box-border border border-refineui-thin",
-                        useNeutralShellTypo && avatarTypoNeutral[normalizedSize],
+                        useNeutralShellTypo && avatarTypoNeutral[size],
                         innerClassName,
                     )}
                     style={{
@@ -209,7 +206,7 @@ export function AvatarText({ className, ...props }: AvatarTextProps) {
 }
 
 export function AvatarBadge({ className, status = "online", style, ...props }: AvatarBadgeProps) {
-    const shell = useContext(AvatarShellSizeContext) ?? "medium";
+    const shell = useContext(AvatarShellSizeContext) ?? "md";
     const box = avatarStatusSizeVar[shell];
     return (
         <span
@@ -237,21 +234,20 @@ export function AvatarGroup({
     ...props
 }: AvatarGroupProps) {
     const list = Children.toArray(children);
-    const normalizedSize = normalizeAvatarSize(size);
     return (
-        <AvatarGroupContext.Provider value={{ size: normalizedSize, layout }}>
+        <AvatarGroupContext.Provider value={{ size, layout }}>
             <div
                 {...props}
                 data-refineui="avatars"
                 data-layout={layout}
-                data-avatar-stack-size={normalizedSize}
+                data-avatar-stack-size={size}
                 className={clsx(
                     avatarStyles.groupRoot,
-                    layout === "stack" ? "gap-0 pe-[var(--avatar-stack-overlap)]" : avatarSpreadGap[normalizedSize],
+                    layout === "stack" ? "gap-0 pe-[var(--avatar-stack-overlap)]" : avatarSpreadGap[size],
                     className,
                 )}
                 style={{
-                    ...(layout === "stack" ? { ["--avatar-stack-overlap" as string]: avatarStackOverlapCssVar[normalizedSize] } : {}),
+                    ...(layout === "stack" ? { ["--avatar-stack-overlap" as string]: avatarStackOverlapCssVar[size] } : {}),
                     ...style,
                 }}
             >
@@ -278,7 +274,7 @@ export function AvatarGroup({
 
 export function AvatarGroupCount({ className, ...props }: AvatarGroupCountProps) {
     const ctx = useContext(AvatarGroupContext);
-    const size = ctx?.size ?? "medium";
+    const size = ctx?.size ?? "md";
     const groupCountBg = resolveColorTokenValue(componentColorTokens.avatar.groupCount.background);
     const groupCountBorder = resolveColorTokenValue(componentColorTokens.avatar.groupCount.border);
     const groupCountFg = resolveColorTokenValue(componentColorTokens.avatar.groupCount.foreground);

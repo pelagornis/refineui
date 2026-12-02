@@ -8,7 +8,7 @@ import type { DialogProps } from "../Dialog";
 
 export type CommandFilter = (value: string, search: string, keywords?: string[]) => number;
 
-export type CommandSize = "sm" | "md" | "lg";
+export type CommandSize = "xs" | "sm" | "md" | "lg" | "xl";
 
 export interface CommandProps extends HTMLAttributes<HTMLDivElement> {
     /**

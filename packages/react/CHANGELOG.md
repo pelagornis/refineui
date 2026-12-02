@@ -1,5 +1,16 @@
 # @refineui/react
 
+## 0.6.0
+
+### Minor Changes
+
+- Add extra-small and extra-large control sizes and refine segmented controls, floating surfaces, and icon alignment.
+
+### Patch Changes
+
+- Updated dependencies
+  - @refineui/tokens@2.3.0
+
 ## 0.5.0
 
 ### Minor Changes

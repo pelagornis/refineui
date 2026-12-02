@@ -1,15 +1,12 @@
 import type { CSSProperties } from "react";
 import { spacings } from "@refineui/tokens";
 import { clsx } from "clsx";
-import { componentSizes } from "../../componentSizes";
 import { componentTypographyTokens } from "../../tokens/componentTypographyTokens";
 import { componentTextClass } from "../../typography";
 import type { FloatingBeakAlign, FloatingBeakSide } from "../shared/floatingOutline";
 import type { TooltipAlign, TooltipPosition } from "./types";
 
-/** Beak protrusion plus clear space between its tip and the trigger. */
-const gap = `calc(${componentSizes.tooltipBeakHeight} + ${spacings.sizeXXSmall})`;
-export const TOOLTIP_BEAK_INSET = spacings.sizeMedium;
+const gap = spacings.sizeXSmall;
 
 export const tooltipStyles = {
     root: "relative inline-block",
@@ -17,10 +14,9 @@ export const tooltipStyles = {
     /** Positions the floating stack (surface + panel), like PopOver `floatingRoot`. */
     floating: "pointer-events-none absolute z-refineui-popup",
     panelWrap: "relative inline-block max-w-refineui-tooltip-max-width transition-[opacity,transform] duration-[var(--refineui-motion-duration-fast)] ease-[var(--refineui-motion-easing-emphasized)] motion-reduce:transition-none",
-    /** Fill, stroke, and shadow come from `FloatingSurface`; the transparent border keeps the box size. */
     panel: clsx(
         componentTextClass(componentTypographyTokens.tooltip),
-        "relative z-10 box-border max-w-refineui-tooltip-max-width whitespace-nowrap rounded-refineui-medium border-refineui-hairline border-transparent px-refineui-size-medium py-refineui-size-small",
+        "relative z-10 box-border max-w-refineui-tooltip-max-width whitespace-nowrap rounded-refineui-xx-large border-refineui-hairline border-refineui-alias-border-default bg-refineui-alias-surface-frosted px-refineui-size-medium py-refineui-size-small shadow-refineui-2 backdrop-blur-refineui-surface-frost",
     ),
 } as const;
 

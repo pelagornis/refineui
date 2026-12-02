@@ -64,7 +64,7 @@ export const commandStyles = {
     ),
     itemDisabled: "cursor-not-allowed text-refineui-alias-foreground-disabled",
     itemEnabled: "cursor-pointer text-refineui-alias-foreground-primary",
-    iconWrap: "inline-flex shrink-0 items-center justify-center text-current [&>span]:leading-none",
+    iconWrap: "inline-flex shrink-0 items-center justify-center self-center leading-none text-current [&>span]:justify-center [&>span]:leading-none [&>[data-refineui=web-icon]]:translate-y-refineui-foundation-size-10 [&>svg]:block",
     label: "min-w-0 flex-1 truncate text-start",
     rightWrap: "ms-auto flex shrink-0 items-center gap-refineui-size-x-small",
     shortcut: clsx(
@@ -74,13 +74,17 @@ export const commandStyles = {
 } as const;
 
 export const commandItemSizeClass: Record<CommandSize, string> = {
+    xs: clsx(sizedComponentTextClass(componentTypographyTokens.command.item, "xs"), "py-refineui-size-xxx-small"),
     sm: clsx(sizedComponentTextClass(componentTypographyTokens.command.item, "sm"), "py-refineui-size-xx-small"),
     md: clsx(sizedComponentTextClass(componentTypographyTokens.command.item, "md"), "py-refineui-size-small"),
     lg: clsx(sizedComponentTextClass(componentTypographyTokens.command.item, "lg"), "py-refineui-size-medium"),
+    xl: clsx(sizedComponentTextClass(componentTypographyTokens.command.item, "xl"), "py-refineui-size-large"),
 };
 
 export const commandItemIconSize: Record<CommandSize, number> = {
+    xs: iconSizes.xsmall,
     sm: iconSizes.xsmall,
     md: iconSizes.small,
     lg: iconSizes.medium,
+    xl: iconSizes.large,
 };

@@ -12,6 +12,13 @@ export default function SegmentedControlPreview() {
                     <SegmentedControlItem value="settings">Settings</SegmentedControlItem>
                 </SegmentedControl>
             </Look>
+            <Look>
+                <SegmentedControl aria-label="Display" defaultValue="grid" block>
+                    <SegmentedControlItem value="grid">Grid</SegmentedControlItem>
+                    <SegmentedControlItem value="list">List</SegmentedControlItem>
+                    <SegmentedControlItem value="map" disabled>Map</SegmentedControlItem>
+                </SegmentedControl>
+            </Look>
         </Looks>
     );
 }
