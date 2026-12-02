@@ -1457,6 +1457,30 @@ body[data-mobile-menu-expanded] {
 }
 
 /* Right rail TOC — layout shell; item chrome from Sidebar (`data-refineui="sidebar-link"`). */
+[data-refineui-docs-toc] {
+  position: relative;
+  isolation: isolate;
+}
+
+[data-refineui-docs-toc-indicator] {
+  position: absolute;
+  top: 0;
+  inset-inline: 0;
+  z-index: -1;
+  opacity: 0;
+  border-radius: var(--refineui-radius-rounded-large);
+  background: var(--refineui-color-alias-background-primary-hover);
+  transition: transform var(--refineui-motion-duration-medium) var(--refineui-motion-easing-emphasized), height var(--refineui-motion-duration-medium) var(--refineui-motion-easing-emphasized);
+  pointer-events: none;
+}
+
+[data-refineui-docs-toc-indicator][data-ready="true"] { opacity: 1; }
+[data-refineui-docs-toc]:has([data-refineui-docs-toc-indicator][data-ready="true"]) [data-refineui="sidebar-link"][data-active="true"] { background: transparent; }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-refineui-docs-toc-indicator] { transition: none; }
+}
+
 [data-refineui-docs-toc-panel] {
   padding: var(--refineui-spacing-size-x-large) var(--refineui-spacing-size-large);
   pointer-events: none;

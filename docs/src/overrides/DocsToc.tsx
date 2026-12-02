@@ -35,94 +35,48 @@ function flatten(items: DocsTocItem[]): DocsTocItem[] {
 
 function useTocScrollSpy(
     rootRef: RefObject<HTMLElement | null>,
-    minH: number,
-    maxH: number,
+    items: DocsTocItem[],
     setActiveSlug: (slug: string) => void,
 ) {
     useEffect(() => {
         const root = rootRef.current;
         if (!root) return;
-
-        const links = [...root.querySelectorAll<HTMLAnchorElement>("a[data-refineui='sidebar-link']")];
-        if (links.length === 0) return;
-
-        const isHeading = (el: Element): el is HTMLHeadingElement => {
-            if (!(el instanceof HTMLHeadingElement)) return false;
-            if (el.id === PAGE_TITLE_ID) return true;
-            const level = el.tagName[1];
-            if (!level) return false;
-            const int = parseInt(level, 10);
-            return int >= minH && int <= maxH;
-        };
-
-        const getElementHeading = (el: Element | null): HTMLHeadingElement | null => {
-            if (!el) return null;
-            const origin = el;
-            while (el) {
-                if (isHeading(el)) return el;
-                el = el.previousElementSibling;
-                while (el?.lastElementChild) el = el.lastElementChild;
-                const heading = getElementHeading(el);
-                if (heading) return heading;
+        const slugs = flatten(items).map((item) => item.slug);
+        let frame = 0;
+        const update = () => {
+            frame = 0;
+            const viewport = document.querySelector<HTMLElement>("[data-docs-shell-main] [data-refineui='scroll-area-viewport']");
+            const viewportRect = viewport?.getBoundingClientRect();
+            const desktopViewport = viewport && viewportRect && viewportRect.height > 0 ? viewport : null;
+            const headerBottom = document.querySelector("header")?.getBoundingClientRect().bottom ?? 0;
+            const mobileBottom = root.querySelector("summary")?.getBoundingClientRect().bottom ?? 0;
+            const threshold = Math.max(headerBottom, mobileBottom, desktopViewport?.getBoundingClientRect().top ?? 0) + 32;
+            let current = slugs[0] ?? PAGE_TITLE_ID;
+            for (const slug of slugs) {
+                const heading = document.getElementById(slug);
+                if (heading && heading.closest("main") && heading.getBoundingClientRect().top <= threshold) current = slug;
             }
-            return getElementHeading(origin.parentElement);
+            const scrollTop = desktopViewport ? desktopViewport.scrollTop : window.scrollY;
+            const remaining = desktopViewport
+                ? desktopViewport.scrollHeight - desktopViewport.clientHeight - scrollTop
+                : document.documentElement.scrollHeight - window.innerHeight - scrollTop;
+            if (scrollTop > 0 && remaining <= 1) current = slugs[slugs.length - 1] ?? current;
+            setActiveSlug(current);
         };
-
-        const onIntersect: IntersectionObserverCallback = (entries) => {
-            for (const { isIntersecting, target } of entries) {
-                if (!isIntersecting) continue;
-                const heading = getElementHeading(target);
-                if (!heading) continue;
-                const link = links.find((item) => item.hash === "#" + encodeURIComponent(heading.id));
-                if (link) {
-                    const slug = decodeURIComponent(link.hash.slice(1));
-                    setActiveSlug(slug);
-                    break;
-                }
-            }
+        const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+        const onScroll = (event: Event) => {
+            const viewport = document.querySelector("[data-docs-shell-main] [data-refineui='scroll-area-viewport']");
+            if (event.target === document || event.target === viewport) schedule();
         };
-
-        const toObserve = document.querySelectorAll("main [id], main [id] ~ *, main .content > *");
-        let observer: IntersectionObserver | undefined;
-
-        const getRootMargin = (): `-${number}px 0% ${number}px` => {
-            const navBarHeight = document.querySelector("header")?.getBoundingClientRect().height || 0;
-            const mobileTocHeight = root.querySelector("summary")?.getBoundingClientRect().height || 0;
-            const top = navBarHeight + mobileTocHeight + 32;
-            const bottom = top + 53;
-            const height = document.documentElement.clientHeight;
-            return `-${top}px 0% ${bottom - height}px`;
-        };
-
-        const observe = () => {
-            if (observer) return;
-            observer = new IntersectionObserver(onIntersect, { rootMargin: getRootMargin() });
-            toObserve.forEach((node) => observer!.observe(node));
-        };
-
-        const idle =
-            window.requestIdleCallback || ((cb: IdleRequestCallback) => window.setTimeout(cb, 1));
-        const idleId = idle(() => observe());
-
-        let resizeTimeout: ReturnType<typeof setTimeout>;
-        const onResize = () => {
-            if (observer) {
-                observer.disconnect();
-                observer = undefined;
-            }
-            clearTimeout(resizeTimeout);
-            resizeTimeout = setTimeout(() => idle(() => observe()), 200);
-        };
-        window.addEventListener("resize", onResize);
-
+        document.addEventListener("scroll", onScroll, { capture: true, passive: true });
+        window.addEventListener("resize", schedule);
+        schedule();
         return () => {
-            window.removeEventListener("resize", onResize);
-            clearTimeout(resizeTimeout);
-            observer?.disconnect();
-            if (typeof idleId === "number") window.clearTimeout(idleId);
-            else window.cancelIdleCallback?.(idleId);
+            document.removeEventListener("scroll", onScroll, true);
+            window.removeEventListener("resize", schedule);
+            cancelAnimationFrame(frame);
         };
-    }, [rootRef, minH, maxH, setActiveSlug]);
+    }, [rootRef, items, setActiveSlug]);
 }
 
 function TocTree({
@@ -164,8 +118,6 @@ function TocTree({
 export function DocsToc({
     title,
     items,
-    minHeadingLevel,
-    maxHeadingLevel,
     variant = "desktop",
 }: DocsTocProps) {
     const rootRef = useRef<HTMLElement>(null);
@@ -174,7 +126,29 @@ export function DocsToc({
     const activeLabel =
         flatten(items).find((item) => item.slug === activeSlug)?.text ?? flatten(items)[0]?.text ?? "";
 
-    useTocScrollSpy(rootRef, minHeadingLevel, maxHeadingLevel, setActiveSlug);
+    const indicatorRef = useRef<HTMLSpanElement>(null);
+    useTocScrollSpy(rootRef, items, setActiveSlug);
+
+    useEffect(() => {
+        if (variant !== "desktop") return;
+        const root = rootRef.current;
+        const indicator = indicatorRef.current;
+        if (!root || !indicator) return;
+        const update = () => {
+            const active = root.querySelector<HTMLElement>('[data-refineui="sidebar-link"][data-active="true"]');
+            if (!active) return;
+            const parentRect = root.getBoundingClientRect();
+            const rect = active.getBoundingClientRect();
+            indicator.style.transform = `translateY(${rect.top - parentRect.top}px)`;
+            indicator.style.height = `${rect.height}px`;
+            indicator.dataset.ready = "true";
+        };
+        update();
+        const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(update);
+        observer?.observe(root);
+        window.addEventListener("resize", update);
+        return () => { observer?.disconnect(); window.removeEventListener("resize", update); };
+    }, [activeSlug, variant]);
 
     /**
      * The desktop TOC sits in Starlight's fixed right rail, outside the docs
@@ -271,6 +245,7 @@ export function DocsToc({
             aria-labelledby="refineui-docs-toc-heading"
             onWheel={forwardDesktopWheel}
         >
+            <span ref={indicatorRef} aria-hidden="true" data-refineui-docs-toc-indicator />
             <SidebarGroup>
                 <SidebarGroupLabel id="refineui-docs-toc-heading">{title}</SidebarGroupLabel>
                 <TocTree items={items} activeSlug={activeSlug} />
