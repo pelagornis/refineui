@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -80,6 +81,10 @@ const pages = walk(docsRoot).map((rel) => {
         content: plain.trim(),
         searchText,
     };
+});
+
+execFileSync(process.execPath, [path.resolve(__dirname, "../../../scripts/gen-llms.mjs")], {
+    stdio: "inherit",
 });
 
 const llmIndex = fs.existsSync(llmPath) ? fs.readFileSync(llmPath, "utf8") : "";

@@ -14,6 +14,8 @@
     "build:doctor": "node scripts/ws.mjs @refineui/doctor build",
     "docs": "node scripts/ws.mjs @refineui/docs dev",
     "docs:build": "node scripts/ws.mjs @refineui/docs build",
+    "llms": "node scripts/gen-llms.mjs",
+    "llms:check": "node scripts/gen-llms.mjs --check",
     "changeset": "changeset",
     "version:packages": "changeset version && bun install --lockfile-only && node scripts/sync-lockfile-versions.mjs",
     "publish:packages": "node scripts/publish.mjs",

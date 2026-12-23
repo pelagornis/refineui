@@ -67,7 +67,9 @@ Example for monorepo contributors (after `bun run build:mcp`):
 |---|-----------|----------|-------|-----|
 | **Format** | Tokens YAML + prose | Static link index | Agent instructions | Live tools + resources |
 | **Best for** | Visual identity / UI generation | Discovery of pages | Routing + rules | Dynamic search & page fetch |
-| **Updates** | Deploy with site | Deploy with site | `skills add` from GitHub | npm package / rebuild index |
+| **Updates** | Deploy with site | `node scripts/gen-llms.mjs`, then deploy | `skills add` from GitHub | npm package / rebuild index |
+
+Published files live in `docs/public/`: [`/llms.txt`](/llms.txt) is the curated index and [`/llm.txt`](/llm.txt) is the expanded reference. Both are generated from the docs and `@refineui/react` code graph. MCP `get_llm_index` reads the generated `llm.txt`.
 
 Use them together: **DESIGN.md** for look & feel, **Skill** for behavior, **MCP** for lookup, **llms.txt** as the curated index URL.
 

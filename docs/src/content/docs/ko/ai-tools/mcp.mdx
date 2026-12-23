@@ -67,7 +67,9 @@ MCP 호스트 설정에 추가하세요 ([mcp.example.json](/mcp.example.json) �
 |---|-----------|----------|-------|-----|
 | **형식** | 토큰 YAML + 프로즈 | 정적 링크 인덱스 | 에이전트 지침 | 라이브 도구 + 리소스 |
 | **적합한 용도** | 비주얼 아이덴티티 / UI 생성 | 페이지 발견 | 라우팅 + 규칙 | 동적 검색·페이지 조회 |
-| **업데이트** | 사이트 배포와 함께 | 사이트 배포와 함께 | GitHub에서 `skills add` | npm 패키지 / 인덱스 재빌드 |
+| **업데이트** | 사이트 배포와 함께 | `node scripts/gen-llms.mjs` 후 배포 | GitHub에서 `skills add` | npm 패키지 / 인덱스 재빌드 |
+
+게시 파일은 `docs/public/`에 있습니다. [`/llms.txt`](/llms.txt)는 큐레이션 인덱스이고 [`/llm.txt`](/llm.txt)는 확장 레퍼런스입니다. 둘 다 문서와 `@refineui/react` 코드 그래프에서 생성합니다. MCP `get_llm_index`는 생성된 `llm.txt`를 읽습니다.
 
 함께 사용하세요: 룩앤필은 **DESIGN.md**, 동작은 **Skill**, 조회는 **MCP**, 큐레이션 인덱스는 **llms.txt**.
 

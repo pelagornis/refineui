@@ -64,7 +64,7 @@ From the monorepo after build:
 ## Development
 
 ```bash
-bun run build:index   # regenerate docs index from ../../docs
+bun run build:index   # regenerate docs/public LLM indexes, then the MCP docs index
 bun run build
 bun run start         # stdio MCP server
 ```

@@ -201,8 +201,8 @@ export const DOCS_HEADER_NAV: DocsHeaderNavSection[] = [
         links: [
             { label: "Overview", href: "/ai-tools/", description: "LLM indexes and agent tooling" },
             { label: "DESIGN.md", href: "/DESIGN.md", description: "Stitch design identity for agents" },
-            { label: "llms.txt", href: "/llms.txt", description: "Curated documentation index" },
-            { label: "llm.txt", href: "/llm.txt", description: "Expanded plain-text reference" },
+            { label: "llms.txt", href: "/llms.txt", description: "Generated documentation index" },
+            { label: "llm.txt", href: "/llm.txt", description: "Generated expanded plain-text reference" },
             { label: "Skill", href: "/ai-tools/skill/", description: "refineui agent skill" },
             { label: "Doctor", href: "/ai-tools/doctor/", description: "RefineUI workspace diagnostics" },
             { label: "MCP", href: "/ai-tools/mcp/", description: "@refineui/mcp server" },

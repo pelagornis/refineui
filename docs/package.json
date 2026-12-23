@@ -5,8 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "NODE_ENV=development astro dev --force",
-    "build": "node ../scripts/ws.mjs @refineui/react build && astro build",
-    "build:site": "astro build",
+    "build": "node ../scripts/gen-llms.mjs && node ../scripts/ws.mjs @refineui/react build && astro build",
+    "build:site": "node ../scripts/gen-llms.mjs && astro build",
     "preview": "astro preview"
   },
   "dependencies": {

@@ -11,12 +11,12 @@ const INDEXES = {
         {
             href: "/llms.txt",
             name: "llms.txt",
-            hint: "Curated link index for agents and tooling",
+            hint: "Generated documentation index from the docs and React code graph",
         },
         {
             href: "/llm.txt",
             name: "llm.txt",
-            hint: "Expanded plain-text reference",
+            hint: "Generated expanded reference, including usage notes for agents",
         },
     ],
     ko: [
@@ -28,12 +28,12 @@ const INDEXES = {
         {
             href: "/llms.txt",
             name: "llms.txt",
-            hint: "에이전트·도구용 큐레이션 링크 인덱스",
+            hint: "문서 페이지와 React export에서 생성하는 문서 인덱스",
         },
         {
             href: "/llm.txt",
             name: "llm.txt",
-            hint: "확장된 평문 레퍼런스",
+            hint: "에이전트 사용 메모를 포함한 생성형 확장 레퍼런스",
         },
     ],
 } as const;
